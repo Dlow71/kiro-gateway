@@ -370,6 +370,17 @@ class TestLoggedEndpointsConstant:
         
         print(f"LOGGED_ENDPOINTS contents: {LOGGED_ENDPOINTS}")
         assert "/v1/messages" in LOGGED_ENDPOINTS
+
+    def test_logged_endpoints_excludes_account_import(self):
+        """
+        What it does: Verifies that LOGGED_ENDPOINTS excludes /admin/accounts/import.
+        Purpose: Ensure pasted account credentials are not written to debug logs.
+        """
+        print("Checking LOGGED_ENDPOINTS excludes account import...")
+        from kiro.debug_middleware import LOGGED_ENDPOINTS
+
+        print(f"LOGGED_ENDPOINTS contents: {LOGGED_ENDPOINTS}")
+        assert "/admin/accounts/import" not in LOGGED_ENDPOINTS
     
     def test_logged_endpoints_is_frozenset(self):
         """

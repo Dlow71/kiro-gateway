@@ -889,6 +889,73 @@ class TestAccountSystemConfig:
         
         print(f"Comparing ACCOUNTS_STATE_FILE: Expected 'state.json', Got '{config_module.ACCOUNTS_STATE_FILE}'")
         assert config_module.ACCOUNTS_STATE_FILE == "state.json"
+
+    def test_account_import_ui_disabled_by_default(self, monkeypatch):
+        """
+        What it does: Verifies ACCOUNT_IMPORT_UI defaults to false.
+        Purpose: Keep the sensitive account import UI disabled unless explicitly enabled.
+        """
+        print("Setup: Mocking os.getenv for ACCOUNT_IMPORT_UI...")
+
+        original_getenv = os.getenv
+
+        def mock_getenv(key, default=None):
+            if key == "ACCOUNT_IMPORT_UI":
+                print(f"os.getenv('{key}') -> default (mocked)")
+                return default
+            return original_getenv(key, default)
+
+        with patch.object(os, 'getenv', side_effect=mock_getenv):
+            print("Action: Reloading config module...")
+            from importlib import reload
+            import kiro.config as config_module
+            reload(config_module)
+
+            print(f"Comparing ACCOUNT_IMPORT_UI: Expected False, Got {config_module.ACCOUNT_IMPORT_UI}")
+            assert config_module.ACCOUNT_IMPORT_UI is False
+
+    def test_account_import_ui_enabled(self, monkeypatch):
+        """
+        What it does: Verifies ACCOUNT_IMPORT_UI=true enables the import UI.
+        Purpose: Ensure the local account import page can be explicitly enabled.
+        """
+        print("Setup: Setting ACCOUNT_IMPORT_UI=true...")
+        monkeypatch.setenv("ACCOUNT_IMPORT_UI", "true")
+
+        print("Action: Reloading config module...")
+        from importlib import reload
+        import kiro.config as config_module
+        reload(config_module)
+
+        print(f"Comparing ACCOUNT_IMPORT_UI: Expected True, Got {config_module.ACCOUNT_IMPORT_UI}")
+        assert config_module.ACCOUNT_IMPORT_UI is True
+
+    def test_account_import_json_dir_default(self, monkeypatch):
+        """
+        What it does: Verifies ACCOUNT_IMPORT_JSON_DIR default.
+        Purpose: Keep the UI and CLI aligned on the default account JSON folder.
+        """
+        print("Setup: Mocking os.getenv for ACCOUNT_IMPORT_JSON_DIR...")
+
+        original_getenv = os.getenv
+
+        def mock_getenv(key, default=None):
+            if key == "ACCOUNT_IMPORT_JSON_DIR":
+                print(f"os.getenv('{key}') -> default (mocked)")
+                return default
+            return original_getenv(key, default)
+
+        with patch.object(os, 'getenv', side_effect=mock_getenv):
+            print("Action: Reloading config module...")
+            from importlib import reload
+            import kiro.config as config_module
+            reload(config_module)
+
+            print(
+                "Comparing ACCOUNT_IMPORT_JSON_DIR: "
+                f"Expected '~/.kiro-gateway/accounts/json', Got '{config_module.ACCOUNT_IMPORT_JSON_DIR}'"
+            )
+            assert config_module.ACCOUNT_IMPORT_JSON_DIR == "~/.kiro-gateway/accounts/json"
     
     def test_account_recovery_timeout_default(self, monkeypatch):
         """

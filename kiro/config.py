@@ -513,6 +513,13 @@ ACCOUNTS_CONFIG_FILE: str = os.getenv("ACCOUNTS_CONFIG_FILE", "credentials.json"
 # Path to runtime state file
 ACCOUNTS_STATE_FILE: str = os.getenv("ACCOUNTS_STATE_FILE", "state.json")
 
+# Enable local web UI for importing pasted account credentials (default: false)
+# This is disabled by default because the page handles sensitive refresh tokens.
+ACCOUNT_IMPORT_UI: bool = os.getenv("ACCOUNT_IMPORT_UI", "false").lower() in ("true", "1", "yes")
+
+# Default directory used by the account import UI and CLI helper.
+ACCOUNT_IMPORT_JSON_DIR: str = os.getenv("ACCOUNT_IMPORT_JSON_DIR", "~/.kiro-gateway/accounts/json")
+
 # ==================================================================================================
 # Circuit Breaker Settings
 # ==================================================================================================
@@ -574,4 +581,3 @@ def get_kiro_api_host(region: str) -> str:
 def get_kiro_q_host(region: str) -> str:
     """Return Q API host for the specified region."""
     return KIRO_Q_HOST_TEMPLATE.format(region=region)
-

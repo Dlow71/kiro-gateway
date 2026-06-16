@@ -78,6 +78,7 @@ from kiro.config import (
     ACCOUNT_SYSTEM,
     ACCOUNTS_CONFIG_FILE,
     ACCOUNTS_STATE_FILE,
+    ACCOUNT_IMPORT_UI,
     _warn_timeout_configuration,
 )
 from kiro.auth import KiroAuthManager
@@ -86,6 +87,7 @@ from kiro.model_resolver import ModelResolver
 from kiro.account_manager import AccountManager
 from kiro.routes_openai import router as openai_router
 from kiro.routes_anthropic import router as anthropic_router
+from kiro.routes_admin import router as admin_router
 from kiro.exceptions import validation_exception_handler
 from kiro.debug_middleware import DebugLoggerMiddleware
 
@@ -570,6 +572,11 @@ app.include_router(openai_router)
 
 # Anthropic-compatible API: /v1/messages
 app.include_router(anthropic_router)
+
+# Optional local admin helpers
+if ACCOUNT_IMPORT_UI:
+    app.include_router(admin_router)
+    logger.info("Account import UI enabled at /admin/accounts/import")
 
 
 # --- Uvicorn log config ---

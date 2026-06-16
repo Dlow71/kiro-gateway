@@ -42,8 +42,8 @@ from loguru import logger
 from kiro.config import DEBUG_MODE
 
 
-# API endpoints that should have debug logging enabled
-# These are the main API endpoints that process user requests
+# API endpoints that should have debug logging enabled.
+# Keep admin import endpoints excluded because their request bodies contain credentials.
 LOGGED_ENDPOINTS = frozenset({
     "/v1/chat/completions",  # OpenAI-compatible endpoint
     "/v1/messages",          # Anthropic-compatible endpoint
